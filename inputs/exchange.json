@@ -1,0 +1,157 @@
+{
+  "shape": [
+    3,
+    4,
+    2
+  ],
+  "strips": [
+    {
+      "id": "upper",
+      "rows": [
+        0,
+        1
+      ],
+      "seed": 21
+    },
+    {
+      "id": "mid",
+      "rows": [
+        1,
+        2
+      ],
+      "seed": 22
+    },
+    {
+      "id": "lower",
+      "rows": [
+        2,
+        3
+      ],
+      "seed": 23
+    }
+  ],
+  "kernel_shape": [
+    3,
+    3
+  ],
+  "physical_kernel": [
+    0.125,
+    -0.5,
+    1,
+    0.25,
+    -0.25,
+    0.75
+  ],
+  "kernel_aliases": [
+    [
+      0,
+      1,
+      2,
+      0,
+      3,
+      4,
+      5,
+      1,
+      0
+    ],
+    [
+      3,
+      2,
+      4,
+      1,
+      0,
+      2,
+      5,
+      0,
+      2
+    ]
+  ],
+  "requests": [
+    {
+      "id": "roll-v1",
+      "step": [
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        2
+      ],
+      "boundary": [
+        "clamp",
+        "periodic"
+      ],
+      "available": [
+        "upper",
+        "lower"
+      ],
+      "partial": [
+        0,
+        0,
+        3,
+        3
+      ]
+    },
+    {
+      "id": "roll-v2",
+      "step": [
+        1,
+        2
+      ],
+      "dilation": [
+        2,
+        2
+      ],
+      "boundary": [
+        "clamp",
+        "periodic"
+      ],
+      "available": [
+        "upper",
+        "mid",
+        "lower"
+      ],
+      "partial": [
+        0,
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "clean",
+      "step": [
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        2
+      ],
+      "boundary": [
+        "zero",
+        "periodic"
+      ],
+      "available": [
+        "upper",
+        "mid",
+        "lower"
+      ],
+      "partial": [
+        0,
+        0,
+        3,
+        4
+      ]
+    }
+  ],
+  "limits": {
+    "workspace_cells": 180,
+    "atol": 1e-08,
+    "large_shape": [
+      199,
+      4001,
+      16
+    ]
+  }
+}
