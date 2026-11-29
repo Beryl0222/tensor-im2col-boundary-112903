@@ -1,6 +1,6 @@
 {
   "shape": [
-    3,
+    5,
     4,
     2
   ],
@@ -9,23 +9,23 @@
       "id": "upper",
       "rows": [
         0,
-        1
+        2
       ],
       "seed": 21
     },
     {
       "id": "mid",
       "rows": [
-        1,
-        2
+        2,
+        3
       ],
       "seed": 22
     },
     {
       "id": "lower",
       "rows": [
-        2,
-        3
+        3,
+        5
       ],
       "seed": 23
     }
@@ -96,10 +96,10 @@
       "id": "roll-v2",
       "step": [
         1,
-        2
+        1
       ],
       "dilation": [
-        2,
+        1,
         2
       ],
       "boundary": [
@@ -114,14 +114,14 @@
       "partial": [
         0,
         0,
-        3,
-        2
+        5,
+        4
       ]
     },
     {
       "id": "clean",
       "step": [
-        1,
+        2,
         1
       ],
       "dilation": [
@@ -153,5 +153,155 @@
       4001,
       16
     ]
-  }
+  },
+  "train_batches": [
+    {
+      "id": "surface-pass",
+      "starts_on": "roll-v1",
+      "may_complete_on": "roll-v2",
+      "expected": [
+        [
+          "crack",
+          0,
+          0,
+          0
+        ],
+        [
+          "crack",
+          1,
+          2,
+          0
+        ],
+        [
+          "crack",
+          1,
+          3,
+          0
+        ],
+        [
+          "shade",
+          1,
+          2,
+          0
+        ],
+        [
+          "shade",
+          2,
+          3,
+          1
+        ]
+      ]
+    }
+  ],
+  "contributions": [
+    {
+      "source": "inside",
+      "batch": "surface-pass",
+      "window": [
+        0,
+        0,
+        2,
+        3
+      ],
+      "entries": [
+        [
+          "crack",
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          "crack",
+          1,
+          2,
+          0,
+          -0.5
+        ]
+      ]
+    },
+    {
+      "source": "seam",
+      "batch": "surface-pass",
+      "window": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "entries": [
+        [
+          "crack",
+          1,
+          2,
+          0,
+          -0.5
+        ],
+        [
+          "crack",
+          1,
+          3,
+          0,
+          0.25
+        ],
+        [
+          "shade",
+          1,
+          2,
+          0,
+          2
+        ],
+        [
+          "shade",
+          2,
+          3,
+          1,
+          -1
+        ]
+      ]
+    },
+    {
+      "source": "manual",
+      "batch": "surface-pass",
+      "window": [
+        1,
+        2,
+        2,
+        3
+      ],
+      "entries": [
+        [
+          "crack",
+          1,
+          2,
+          0,
+          0.5
+        ]
+      ]
+    }
+  ],
+  "contribution_versions": [
+    {
+      "id": "initial",
+      "sources": [
+        "inside",
+        "seam"
+      ]
+    },
+    {
+      "id": "disputed",
+      "sources": [
+        "inside",
+        "seam",
+        "manual"
+      ]
+    },
+    {
+      "id": "reconfirmed",
+      "sources": [
+        "inside",
+        "seam"
+      ]
+    }
+  ]
 }
